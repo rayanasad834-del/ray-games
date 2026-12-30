@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101116">
+  <meta name="description" content="Shop used PS5, PS4 and Xbox games at Ray Games. Browse the catalog and ask about a game on WhatsApp.">
+  <title>Ray Games — Pre-owned games, ready to play</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101116;
+      --panel: #191a21;
+      --panel-light: #20212a;
+      --text: #f7f5f0;
+      --muted: #9c9eaa;
+      --lime: #c5f467;
+      --line: rgba(255,255,255,.09);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-width: 320px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+    header {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 19px; font-weight: 850; letter-spacing: -.7px; }
+    .brand-mark {
+      width: 34px; height: 34px; display: grid; place-items: center;
+      border-radius: 11px; color: #14150f; background: var(--lime); font-size: 20px;
+    }
+
+    .phone { color: var(--muted); font-size: 13px; font-weight: 600; }
+    .phone strong { color: var(--text); margin-left: 6px; }
+
+    .hero {
+      position: relative; overflow: hidden; margin: 38px 0 42px; padding: 54px 58px;
+      min-height: 284px; display: flex; align-items: center;
+      border: 1px solid var(--line); border-radius: 24px;
+      background:
+        radial-gradient(ellipse at 82% 55%, rgba(197,244,103,.17), transparent 34%),
+        linear-gradient(115deg, #1d2025, #171920 58%, #222820);
+    }
+
+    .hero::after {
+      content: "RG"; position: absolute; right: 7%; top: -62px;
+      color: rgba(255,255,255,.035); font-size: clamp(180px, 30vw, 330px);
+      line-height: 1; font-weight: 950; letter-spacing: -28px; pointer-events: none;
+    }
+
+    .hero-copy { position: relative; z-index: 1; max-width: 580px; }
+    .eyebrow { margin: 0 0 14px; color: var(--lime); font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+    h1 { margin: 0; max-width: 540px; font-size: clamp(38px, 6vw, 62px); line-height: .98; letter-spacing: -3.2px; }
+    .hero p:last-child { margin: 19px 0 0; color: #b7b9c1; font-size: 15px; }
+    .hero p strong { color: var(--text); }
+
+    .catalog-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 22px; }
+    .catalog-head h2 { margin: 0; font-size: 26px; letter-spacing: -1px; }
+    .catalog-head p { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+
+    .filters { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 4px; }
+    .filter {
+      flex: 0 0 auto; border: 1px solid var(--line); border-radius: 999px;
+      padding: 9px 15px; background: transparent; color: #b4b5bd;
+      font: inherit; font-size: 12px; font-weight: 750; cursor: pointer;
+    }
+    .filter:hover { border-color: #777a83; color: var(--text); }
+    .filter[aria-pressed="true"] { border-color: var(--lime); background: var(--lime); color: #181a13; }
+
+    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
+    .card { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); transition: transform .18s ease, border-color .18s ease; }
+    .card:hover { transform: translateY(-3px); border-color: rgba(197,244,103,.35); }
+    .art {
+      height: 172px; display: grid; place-items: center; position: relative; overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, var(--glow), transparent 48%), linear-gradient(145deg, var(--art-a), var(--art-b));
+    }
+    .art::before, .art::after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.13); transform: rotate(-18deg); }
+    .art::before { width: 145px; height: 145px; border-radius: 28px; }
+    .art::after { width: 188px; height: 188px; border-radius: 38px; }
+    .art-mark { z-index: 1; color: rgba(255,255,255,.9); font-size: 48px; font-weight: 950; letter-spacing: -4px; text-shadow: 0 5px 25px rgba(0,0,0,.4); }
+    .platform {
+      position: absolute; z-index: 2; top: 11px; left: 11px; padding: 5px 8px;
+      border: 1px solid rgba(255,255,255,.15); border-radius: 6px; background: rgba(13,14,18,.72);
+      color: #f4f4f4; font-size: 9px; font-weight: 850; letter-spacing: .5px;
+    }
+    .card-info { padding: 14px; }
+    .card h3 { margin: 0; min-height: 40px; font-size: 14px; line-height: 1.4; letter-spacing: -.2px; }
+    .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 9px; margin-top: 12px; }
+    .price { font-size: 18px; font-weight: 850; letter-spacing: -.7px; }
+    .ask {
+      display: inline-flex; align-items: center; gap: 6px; padding: 9px 10px;
+      border-radius: 8px; background: #273725; color: #c8fa9a;
+      font-size: 10px; font-weight: 800; white-space: nowrap;
+    }
+    .ask:hover { background: #344a31; }
+    .ask svg { width: 13px; height: 13px; fill: currentColor; }
+    [hidden] { display: none !important; }
+
+    footer { display: flex; justify-content: space-between; gap: 20px; margin-top: 44px; padding: 22px 0 28px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    footer a { color: var(--text); font-weight: 750; }
+
+    @media (max-width: 850px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 28px, 520px); }
+      header { height: 66px; }
+      .phone { font-size: 11px; }
+      .phone strong { display: block; margin: 3px 0 0; }
+      .hero { min-height: 245px; margin: 24px 0 32px; padding: 34px 25px; border-radius: 18px; }
+      .hero::after { right: 3%; top: -4px; font-size: 170px; }
+      h1 { letter-spacing: -2px; }
+      .catalog-head { display: block; }
+      .filters { margin-top: 15px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .art { height: 138px; }
+      .art-mark { font-size: 39px; }
+      .card-info { padding: 11px; }
+      .card h3 { min-height: 38px; font-size: 12px; }
+      .card-bottom { align-items: start; flex-direction: column; }
+      .price { font-size: 17px; }
+      .ask { width: 100%; justify-content: center; }
+      footer { flex-direction: column; gap: 9px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="#" aria-label="Ray Games home"><span class="brand-mark">R</span><span>RAY GAMES</span></a>
+    <a class="phone" href="tel:+923114442685">Call us <strong>0311 4442685</strong></a>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Good games. Better prices.</p>
+        <h1 id="hero-title">Your next game<br>is waiting.</h1>
+        <p>Used <strong>PS5, PS4 and Xbox games</strong> — browse the collection and ask us on WhatsApp.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="catalog-title">
+      <div class="catalog-head">
+        <div>
+          <h2 id="catalog-title">Game collection</h2>
+          <p><span id="count">14</span> games available · Pick your platform</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter games by platform">
+          <button class="filter" type="button" data-filter="All" aria-pressed="true">All <span>14</span></button>
+          <button class="filter" type="button" data-filter="PS5" aria-pressed="false">PS5</button>
+          <button class="filter" type="button" data-filter="PS4" aria-pressed="false">PS4</button>
+          <button class="filter" type="button" data-filter="Xbox" aria-pressed="false">Xbox</button>
+        </div>
+      </div>
+      <div class="grid" id="games"></div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="year"></span> Ray Games</span>
+    <span>Questions? <a href="https://wa.me/923114442685">Chat with us on WhatsApp</a></span>
+  </footer>
+
+  <script>
+    const games = [
+      { title: "Gran Turismo 7", platform: "PS5", price: 80, mark: "GT", colors: ["#6e201e", "#161b26", "#fa5547"] },
+      { title: "F1 25", platform: "PS5", price: 70, mark: "F1", colors: ["#59201c", "#171719", "#ff493f"] },
+      { title: "WWE 2K26", platform: "PS5", price: 80, mark: "2K", colors: ["#3e213c", "#161923", "#db48b5"] },
+      { title: "WWE 2K25", platform: "PS5", price: 60, mark: "2K", colors: ["#473022", "#171921", "#ff9d47"] },
+      { title: "Cricket 26", platform: "PS5", price: 80, mark: "C26", colors: ["#21472d", "#171b20", "#69de83"] },
+      { title: "Marvel's Wolverine", platform: "PS5", price: 80, mark: "W", colors: ["#4a2d21", "#161820", "#ffad4c"] },
+      { title: "Marvel's Spider-Man 2", platform: "PS5", price: 60, mark: "SM", colors: ["#57252b", "#161820", "#f35a52"] },
+      { title: "Tekken 8", platform: "PS5", price: 50, mark: "T8", colors: ["#34305d", "#171820", "#9584ff"] },
+      { title: "Forza Horizon 5", platform: "Xbox", price: 70, mark: "FH", colors: ["#1e5361", "#172020", "#53e0ca"] },
+      { title: "EA Sports FC 26", platform: "PS5", price: 50, mark: "FC", colors: ["#46602a", "#171b1c", "#b9ed63"] },
+      { title: "EA Sports FC 26", platform: "PS4", price: 50, mark: "FC", colors: ["#465e2b", "#171b1c", "#b9ed63"] },
+      { title: "EA Sports FC 27", platform: "PS5", price: 85, mark: "FC", colors: ["#315638", "#171b1c", "#77e59a"] },
+      { title: "Grand Theft Auto VI", platform: "PS5", price: 110, mark: "VI", colors: ["#65345a", "#1a1921", "#ef80ba"] },
+      { title: "GTA 6", platform: "Xbox", price: 110, mark: "VI", colors: ["#65345a", "#1a1921", "#ef80ba"] }
+    ];
+
+    const grid = document.querySelector("#games");
+    const count = document.querySelector("#count");
+    const icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c-1.6 0-3.1.1-4.4.3-2.5.4-4.1 2.3-4.7 5.2-.5 2.5-.7 5.4-.2 7.7.3 1.5 1.5 2.5 2.9 2.5 1.1 0 1.8-.5 2.5-1.4l1.2-1.6c.4-.5.9-.8 1.5-.8h2.4c.6 0 1.1.3 1.5.8l1.2 1.6c.7.9 1.4 1.4 2.5 1.4 1.4 0 2.6-1 2.9-2.5.5-2.3.3-5.2-.2-7.7-.6-2.9-2.2-4.8-4.7-5.2-1.4-.2-2.8-.3-4.4-.3Zm-4 4.1a.9.9 0 0 1 .9.9v1.1H10a.9.9 0 1 1 0 1.8H8.9v1.1a.9.9 0 1 1-1.8 0v-1.1H6a.9.9 0 1 1 0-1.8h1.1V8.2a.9.9 0 0 1 .9-.9Zm8 1.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Zm2.1 2.8a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg>';
+
+    function render(filter = "All") {
+      const visible = games.filter(game => filter === "All" || game.platform === filter);
+      count.textContent = visible.length;
+      grid.innerHTML = visible.map(game => {
+        const message = encodeURIComponent(`Hi Ray Games, is ${game.title} (${game.platform}) available for $${game.price}?`);
+        return `<article class="card">
+          <div class="art" style="--art-a:${game.colors[0]};--art-b:${game.colors[1]};--glow:${game.colors[2]}">
+            <span class="platform">${game.platform}</span><span class="art-mark" aria-hidden="true">${game.mark}</span>
+          </div>
+          <div class="card-info">
+            <h3>${game.title}</h3>
+            <div class="card-bottom"><span class="price">$${game.price}</span>
+              <a class="ask" href="https://wa.me/923114442685?text=${message}" target="_blank" rel="noopener noreferrer">${icon} Ask on WhatsApp</a>
+            </div>
+          </div>
+        </article>`;
+      }).join("");
+    }
+
+    document.querySelectorAll(".filter").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".filter").forEach(item => item.setAttribute("aria-pressed", "false"));
+        button.setAttribute("aria-pressed", "true");
+        render(button.dataset.filter);
+      });
+    });
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+    render();
+  </script>
+</body>
+</html>
